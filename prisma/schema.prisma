@@ -1,0 +1,17 @@
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model students {
+  rollno String @unique
+  name   String
+  gender String
+  std    String
+  bldgrp String
+}
