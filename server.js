@@ -15,6 +15,32 @@ app.get("/students", async(req,res)=>{
     res.send(allstudentdata);
 })
 
+// sample get API with params in path checking
+app.get("/students/:rollno",async(req,res)=>{
+    const {rollno} = req.params;
+
+    const studentdatabyId = await prisma.students.findUnique({
+        where : {
+            rollno : rollno,
+        },
+    });
+
+    res.send(studentdatabyId);
+})
+
+// sample get Api with params of gender checking
+app.get("/students/g/:gender",async(req,res)=>{
+    const {gender} = req.params;
+
+    const studentdatabyGender = await prisma.students.findMany({
+        where : {
+            gender : gender,
+        },
+    });
+
+    res.send(studentdatabyGender);
+});
+
 app.listen(PORT,()=>{
     console.log(`listening on PORT localhost:${PORT}`);
 });
